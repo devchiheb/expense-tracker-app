@@ -2,8 +2,11 @@ import 'package:expense_app/models/expense.dart';
 import 'package:flutter/material.dart';
 
 class NewExpense extends StatefulWidget {
-  const NewExpense({required this.onaddexpense, super.key});
+  const NewExpense({required this.onaddexpense, super.key, required this.onremoveexpense});
   final void Function(Expense value) onaddexpense;
+  final void Function(Expense value) onremoveexpense;
+
+  
   @override
   State<NewExpense> createState() => _NewExpenseState();
 }
@@ -12,6 +15,8 @@ class _NewExpenseState extends State<NewExpense> {
   final titlecontroller = TextEditingController();
   final amountcontroller = TextEditingController();
   DateTime? pickdDate;
+  Category selectedCategory = Category.needs;
+
   @override
   void dispose() {
     super.dispose();
@@ -69,6 +74,24 @@ class _NewExpenseState extends State<NewExpense> {
                       : '${pickdDate!.year}-${pickdDate!.month.toString().padLeft(2, '0')}-${pickdDate!.day.toString().padLeft(2, '0')}',
                 ),
               ),
+              const SizedBox(width: 8),
+              DropdownButton<Category>(
+                value: selectedCategory,
+                items: Category.values
+                    .map(
+                      (e) => DropdownMenuItem<Category>(
+                        value: e,
+                        child: Text(e.name),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (value) {
+                  if (value == null) return;
+                  setState(() {
+                    selectedCategory = value;
+                  });
+                },
+              ),
             ],
           ),
           ElevatedButton(
@@ -106,7 +129,7 @@ class _NewExpenseState extends State<NewExpense> {
                       TextButton(
                         onPressed: () => Navigator.of(ctx).pop(),
                         child: const Text('OK'),
-                      )
+                      ),
                     ],
                   ),
                 );
@@ -117,7 +140,7 @@ class _NewExpenseState extends State<NewExpense> {
                 itemName: enteredTitle,
                 amount: enteredAmount!,
                 date: pickdDate!,
-                category: Category.needs,
+                category: selectedCategory,
               );
               widget.onaddexpense(expense);
               Navigator.pop(context);

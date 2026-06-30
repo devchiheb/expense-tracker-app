@@ -14,7 +14,13 @@ class Expanses extends StatefulWidget {
 class _ExpansesState extends State<Expanses> {
   var today = DateFormat("yy-MM-dd").format(DateTime.now());
   final List<Expense> expenses = [];
-   double exp = 0;
+  double exp = 0;
+  void onremove(Expense value){
+    setState(() {
+      expenses.remove(value);
+    });
+
+  }
   void addExpense(Expense value) {
     setState(() {
       expenses.add(value);
@@ -37,7 +43,21 @@ class _ExpansesState extends State<Expanses> {
                 builder: (c) => SizedBox(
                   height: 400,
                   width: double.infinity,
-                  child: NewExpense(onaddexpense: addExpense),
+                  child: Padding(
+                    padding: EdgeInsets.all(10),
+                    child: Column(
+                      children: [
+                        Text(
+                          "Add expense",
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        NewExpense(onaddexpense: addExpense,onremoveexpense:onremove ,),
+                      ],
+                    ),
+                  ),
                 ),
               );
             },

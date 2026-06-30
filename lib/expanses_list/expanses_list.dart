@@ -11,7 +11,9 @@ class Expanses_list extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(itemCount:expenses.length,itemBuilder: ( context,index) => ExpensesItem(expenses: expenses[index]));
+    return ListView.builder(itemCount:expenses.length,itemBuilder: ( context,index) => Dismissible(
+      key: ValueKey(expenses[index]),
+     child:  ExpensesItem(expenses: expenses[index])));
 
   }
 }
